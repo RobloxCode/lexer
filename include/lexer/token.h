@@ -3,9 +3,10 @@
 
 #define TOKEN_LEXEME_MAX_CAP 35
 
-#ifdef __cplusplus
-extern "C" {
-#endif
+// this is in case of compiling with c++
+// #ifdef __cplusplus
+// extern "C" {
+// #endif
 
 /**
  * @brief Enumerator for all the token types available
@@ -194,8 +195,8 @@ void token_println(const Token *t);
  */
 const char *token_type_to_str(TokenType t);
 
-#ifdef __cplusplus
-}
-#endif
+// #ifdef __cplusplus
+// }
+// #endif
 
 #endif
