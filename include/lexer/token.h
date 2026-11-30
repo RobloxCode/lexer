@@ -1,83 +1,126 @@
 #ifndef LEXER_TOKEN_H
 #define LEXER_TOKEN_H
 
-#define TOKEN_LEXEME_MAX_CAP 35
-
-// this is in case of compiling with c++
-// #ifdef __cplusplus
-// extern "C" {
-// #endif
+/**
+ * @file token.h
+ * @brief Token types and the Token structure produced by the lexer.
+ *
+ * A Token is a single lexical unit of the source file: its type, its text
+ * and the position where it starts. Tokens are plain values with no
+ * pointers, so they can be copied freely and need no cleanup.
+ *
+ * @par Typical usage
+ * @code{.c}
+ * Token tok;
+ * if (token_arr_get(tokens, 0, &tok) == TOKENARR_OK) {
+ *     if (tok.type == TOK_KW_INT) {
+ *         printf("int found at %d:%d\n", tok.line, tok.col);
+ *     }
+ *     token_println(&tok);
+ * }
+ * @endcode
+ */
 
 /**
- * @brief Enumerator for all the token types available
- * */
+ * @def TOKEN_LEXEME_MAX_CAP
+ * @brief Size of the lexeme buffer of a Token, including the terminating
+ *        null character.
+ *
+ * A lexeme can therefore hold at most TOKEN_LEXEME_MAX_CAP - 1 characters.
+ */
+#define TOKEN_LEXEME_MAX_CAP 35
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/**
+ * @brief Every kind of token the lexer can produce.
+ *
+ * The values are grouped by category: delimiters, operators, literals,
+ * keywords and special tokens. The last group also holds the error tokens
+ * used to report malformed input.
+ */
 typedef enum {
-    // delimiters
-    TOK_LPAREN,
-    TOK_RPAREN,
-    TOK_LBRACE,
-    TOK_RBRACE,
-    TOK_LBRACKET,
-    TOK_RBRACKET,
-    TOK_COMMA,
-    TOK_DOT,
-    TOK_COLON,
-    TOK_SEMICOLON,
+    /** @name Delimiters */
+    /** @{ */
+    TOK_LPAREN,    /**< Left parenthesis. */
+    TOK_RPAREN,    /**< Right parenthesis. */
+    TOK_LBRACE,    /**< Left brace. */
+    TOK_RBRACE,    /**< Right brace. */
+    TOK_LBRACKET,  /**< Left bracket. */
+    TOK_RBRACKET,  /**< Right bracket. */
+    TOK_COMMA,     /**< Comma. */
+    TOK_DOT,       /**< Dot. */
+    TOK_COLON,     /**< Colon. */
+    TOK_SEMICOLON, /**< Semicolon. */
+    /** @} */
 
-    // operators
-    TOK_PLUS,
-    TOK_MINUS,
-    TOK_STAR,
-    TOK_SLASH,
-    TOK_MODULO,
+    /** @name Arithmetic operators */
+    /** @{ */
+    TOK_PLUS,   /**< Addition or unary plus. */
+    TOK_MINUS,  /**< Subtraction or unary minus. */
+    TOK_STAR,   /**< Multiplication or pointer symbol. */
+    TOK_SLASH,  /**< Division. */
+    TOK_MODULO, /**< Remainder. */
+    /** @} */
 
-    TOK_ASSIGN,
+    /** @name Assignment operators */
+    /** @{ */
+    TOK_ASSIGN,         /**< Plain assignment. */
+    TOK_ADD_ASSIGN,     /**< Addition assignment. */
+    TOK_SUB_ASSIGN,     /**< Subtraction assignment. */
+    TOK_MUL_ASSIGN,     /**< Multiplication assignment. */
+    TOK_DIV_ASSIGN,     /**< Division assignment. */
+    TOK_MOD_ASSIGN,     /**< Remainder assignment. */
+    TOK_BIT_AND_ASSIGN, /**< Bitwise AND assignment. */
+    TOK_BIT_OR_ASSIGN,  /**< Bitwise OR assignment. */
+    TOK_BIT_XOR_ASSIGN, /**< Bitwise XOR assignment. */
+    TOK_LSHIFT_ASSIGN,  /**< Left shift assignment. */
+    TOK_RSHIFT_ASSIGN,  /**< Right shift assignment. */
+    /** @} */
 
-    TOK_ADD_ASSIGN,
-    TOK_SUB_ASSIGN,
-    TOK_MUL_ASSIGN,
-    TOK_DIV_ASSIGN,
-    TOK_MOD_ASSIGN,
+    /** @name Bitwise operators */
+    /** @{ */
+    TOK_LSHIFT,  /**< Left shift. */
+    TOK_RSHIFT,  /**< Right shift. */
+    TOK_BIT_AND, /**< Bitwise AND or address-of. */
+    TOK_BIT_OR,  /**< Bitwise OR. */
+    TOK_BIT_NOT, /**< Bitwise NOT. */
+    TOK_BIT_XOR, /**< Bitwise XOR. */
+    /** @} */
 
-    TOK_BIT_AND_ASSIGN,
-    TOK_BIT_OR_ASSIGN,
-    TOK_BIT_XOR_ASSIGN,
-    TOK_LSHIFT_ASSIGN,
-    TOK_RSHIFT_ASSIGN,
+    /** @name Logical and comparison operators */
+    /** @{ */
+    TOK_AND,        /**< Logical AND. */
+    TOK_OR,         /**< Logical OR. */
+    TOK_NOT,        /**< Logical NOT. */
+    TOK_EQ,         /**< Equality. */
+    TOK_NOT_EQ,     /**< Inequality. */
+    TOK_LESS,       /**< Less than. */
+    TOK_GREATER,    /**< Greater than. */
+    TOK_LESS_EQ,    /**< Less than or equal to. */
+    TOK_GREATER_EQ, /**< Greater than or equal to. */
+    /** @} */
 
-    TOK_LSHIFT,
-    TOK_RSHIFT,
+    /** @name Other operators */
+    /** @{ */
+    TOK_INCREMENT, /**< Increment. */
+    TOK_DECREMENT, /**< Decrement. */
+    TOK_VARARGS,   /**< Variadic marker (three dots). */
+    /** @} */
 
-    TOK_BIT_AND,
-    TOK_BIT_OR,
-    TOK_BIT_NOT,
-    TOK_BIT_XOR,
+    /** @name Literals */
+    /** @{ */
+    TOK_IDENTIFIER, /**< Identifier that is not a keyword. */
+    TOK_INTEGER,    /**< Integer literal. */
+    TOK_FLOAT,      /**< Floating-point literal. */
+    TOK_CHAR,       /**< Character literal. */
+    TOK_STRING,     /**< String literal. */
+    /** @} */
 
-    TOK_AND,
-    TOK_OR,
-    TOK_NOT,
-
-    TOK_EQ,
-    TOK_NOT_EQ,
-
-    TOK_LESS,
-    TOK_GREATER,
-    TOK_LESS_EQ,
-    TOK_GREATER_EQ,
-
-    TOK_INCREMENT,
-    TOK_DECREMENT,
-
-    TOK_VARARGS,
-
-    // literals
-    TOK_IDENTIFIER,
-    TOK_INTEGER,
-    TOK_FLOAT,
-    TOK_CHAR,
-    TOK_STRING,
-
-    // keywords
+    /** @name C89 keywords */
+    /** @{ */
     TOK_KW_AUTO,
     TOK_KW_BREAK,
     TOK_KW_CASE,
@@ -112,8 +155,10 @@ typedef enum {
     TOK_KW_VOID,
     TOK_KW_VOLATILE,
     TOK_KW_WHILE,
+    /** @} */
 
-    // C99/C11 keywords
+    /** @name C99 and C11 keywords */
+    /** @{ */
     TOK_KW_BOOL,
     TOK_KW_COMPLEX,
     TOK_KW_IMAGINARY,
@@ -124,60 +169,80 @@ typedef enum {
     TOK_KW_NORETURN,
     TOK_KW_STATIC_ASSERT,
     TOK_KW_THREAD_LOCAL,
+    /** @} */
 
-    // special tokens
-    TOK_EOF,
-    TOK_INVALID,
+    /** @name Special tokens */
+    /** @{ */
+    TOK_EOF,         /**< End of the input. Its lexeme is empty. */
+    TOK_ARROW,       /**< Member access through a pointer. */
+    TOK_HASH,        /**< Hash symbol. */
+    TOK_CONDITIONAL, /**< Question mark of the conditional operator. */
+    /** @} */
 
-    TOK_INVALID_NUMBER,
-    TOK_ARROW,
-    TOK_HASH,
-    TOK_CONDITIONAL,
-    TOK_INVALID_STR,
-    TOK_INVALID_CHAR,
-    TOK_INVALID_SUFFIX,
-    TOK_UNTERMINATED_COMMENT,
+    /** @name Error tokens
+     *  Malformed input is reported with these tokens instead of failing.
+     */
+    /** @{ */
+    TOK_INVALID,              /**< Unrecognized character or oversized lexeme. */
+    TOK_INVALID_NUMBER,       /**< Malformed numeric literal. */
+    TOK_INVALID_STR,          /**< Malformed or unterminated string literal. */
+    TOK_INVALID_CHAR,         /**< Malformed or unterminated character literal. */
+    TOK_INVALID_SUFFIX,       /**< Invalid suffix on a numeric literal. */
+    TOK_UNTERMINATED_COMMENT, /**< Block comment that is never closed. */
+    /** @} */
 } TokenType;
 
 /**
- * @brief A single lexical unit found in the source file
+ * @brief A single lexical unit found in the source file.
+ *
+ * The structure holds its text inline, so it can be copied by value and
+ * never needs to be freed.
  */
 typedef struct {
     /** Kind of token, one of the values of TokenType. */
     TokenType type;
 
     /**
-     * Text of the token as written in the source, always NULL-terminated.
+     * @brief Text of the token as written in the source, always
+     *        null-terminated.
      *
      * - Quotes are not included: the string "hi" is stored as hi, and the
      *   character 'a' is stored as a.
      * - Escape sequences are kept as written: a backslash followed by n is
      *   stored as two characters, not as a newline.
      * - The TOK_EOF token has an empty lexeme.
-     * - Text longer than TOKEN_BUF_MAX_CAP - 1 characters is truncated and the
-     *   token is reported as TOK_INVALID.
+     * - Text longer than TOKEN_LEXEME_MAX_CAP - 1 characters is truncated
+     *   and the token is reported as TOK_INVALID.
+     *
+     * @todo Change this to a char pointer and add a length field, so that
+     *       lexemes are not limited to a fixed size.
      */
-
-    // TODO: change this to char *lexeme
-    // and also could add a size_t len
     char lexeme[TOKEN_LEXEME_MAX_CAP];
 
     /** Line where the token starts, counting from 1. */
     int line;
 
-    /** Column of the first character of the token, counting from 1. */
+    /**
+     * Column of the first character of the token, counting from 1.
+     *
+     * @todo Add an error code or message for tokens that report invalid
+     *       input.
+     */
     int col;
-
-    // TODO: we could add a error code or a const char *msg
 } Token;
 
 /**
  * @brief Prints a token to stdout on a single line.
  *
- * The output looks like "[ 3:7 ]    KW_INT(int)": the line and column, the type
- * name given by token_type_to_str(), and the lexeme between parentheses.
+ * The output looks like "[ 3:7 ]    KW_INT(int)": the line and column, the
+ * type name given by token_type_to_str(), and the lexeme between
+ * parentheses.
  *
- * @param t Token to print. Must not be NULL.
+ * @pre @p t is not NULL.
+ *
+ * @param t Token to print.
+ *
+ * @see token_type_to_str()
  */
 void token_println(const Token *t);
 
@@ -187,16 +252,18 @@ void token_println(const Token *t);
  * The name is the enumerator without its TOK_ prefix, for example "PLUS",
  * "KW_INT" or "EOF". It is meant for printing and debugging.
  *
+ * @note The returned string is owned by the library. Do not modify it or
+ *       free it.
+ *
  * @param t Token type to look up.
  *
- * @return A string literal with the name of the type, or "UNKNOWN" if t is not
- *         a valid TokenType value. The string is owned by the library: do not
- *         modify it or free it.
+ * @return A string literal with the name of the type, or "UNKNOWN" if
+ *         @p t is not a valid TokenType value.
  */
 const char *token_type_to_str(TokenType t);
 
-// #ifdef __cplusplus
-// }
-// #endif
-
+#ifdef __cplusplus
+}
 #endif
+
+#endif /* LEXER_TOKEN_H */
