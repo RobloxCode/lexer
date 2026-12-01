@@ -1,7 +1,6 @@
 # Doxyfile.internal: documents the public API and the internals of src/.
 # Run with: doxygen Doxyfile.internal   (output goes to docs-internal/)
 
-@INCLUDE               = Doxyfile
 PROJECT_NAME           = "C Lexer (internals)"
 OUTPUT_DIRECTORY       = docs-internal
 INPUT                  = include src README.md
