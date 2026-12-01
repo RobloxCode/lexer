@@ -1,9 +1,0 @@
-<map id="include/lexer/lexer.h" name="include/lexer/lexer.h">
-<area shape="rect" id="Node000001" title="Public entry point of the lexer library." alt="" coords="40,5,192,31"/>
-<area shape="rect" id="Node000002" href="$token__arr_8h.html" title="Growable array of Token values, used by the Lexer to store its output." alt="" coords="51,79,181,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,31,119,65,113,65,113,31"/>
-<area shape="rect" id="Node000003" href="$token_8h.html" title="Token types and the Token structure produced by the lexer." alt="" coords="5,152,112,177"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,106,79,143,75,139,104,103"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="136,152,211,177"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="128,103,157,139,153,143,123,106"/>
-</map>
