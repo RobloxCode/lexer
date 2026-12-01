@@ -5,6 +5,8 @@
 #include "token_internal.h"
 
 #include <assert.h>
+#include <ctype.h>
+#include <errno.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -36,6 +38,30 @@ bool is_digit(const int c) {
     return c >= '0' && c <= '9';
 }
 
+bool is_number(const char *s) {
+    if (s == NULL || *s == '\0') {
+        return false;
+    }
+
+    char *end;
+    errno = 0;
+    strtod(s, &end);
+
+    if (end == s) {
+        return false;
+    }
+
+    if (errno == ERANGE) {
+        return false;
+    }
+
+    while (isspace((unsigned char)*end)) {
+        end++;
+    }
+
+    return *end == '\0';
+}
+
 bool is_letter(const int c) {
     return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
 }
@@ -52,16 +78,18 @@ bool all_letters(const char *items, const size_t len) {
 
 void token_init_type(Token *t, TokenType type, const StrBuf *word,
                      const int line, const int col) {
+    size_t len = strlen(word->items);
+
     t->type = type;
 
-    if (strlen(word->items) >= TOKEN_LEXEME_MAX_CAP) {
-        // TODO: there's gotta be a better way of handling this
-        fprintf(stderr, "word too long!!\ncould not tokenize: %s\n",
-                word->items);
-        exit(1);
+    if (len >= TOKEN_LEXEME_MAX_CAP) {
+        fprintf(stderr, "%d:%d: lexeme too long, truncated\n", line, col);
+        len = TOKEN_LEXEME_MAX_CAP - 1;
+        t->type = TOK_INVALID;
     }
 
-    strcpy(t->lexeme, word->items);
+    memcpy(t->lexeme, word->items, len);
+    t->lexeme[len] = '\0';
     t->line = line;
     t->col = col;
 }
