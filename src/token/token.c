@@ -5,8 +5,6 @@
 #include "token_internal.h"
 
 #include <assert.h>
-#include <ctype.h>
-#include <errno.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -57,6 +55,7 @@ void token_init_type(Token *t, TokenType type, const StrBuf *word,
     t->type = type;
 
     if (strlen(word->items) >= TOKEN_LEXEME_MAX_CAP) {
+        // TODO: there's gotta be a better way of handling this
         fprintf(stderr, "word too long!!\ncould not tokenize: %s\n",
                 word->items);
         exit(1);

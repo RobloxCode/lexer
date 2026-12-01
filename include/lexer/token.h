@@ -107,7 +107,9 @@ typedef enum {
     /** @{ */
     TOK_INCREMENT, /**< Increment. */
     TOK_DECREMENT, /**< Decrement. */
-    TOK_VARARGS,   /**< Variadic marker (three dots). */
+    TOK_VARARGS, /**< Token-pasting operator (two hash characters). Despite the
+                   name, it is not the @c ... variadic marker, which is not
+                   lexed as a single token. */
     /** @} */
 
     /** @name Literals */
@@ -119,56 +121,56 @@ typedef enum {
     TOK_STRING,     /**< String literal. */
     /** @} */
 
-    /** @name C89 keywords */
+    /** @name Core keywords (C89, plus inline and restrict from C99) */
     /** @{ */
-    TOK_KW_AUTO,
-    TOK_KW_BREAK,
-    TOK_KW_CASE,
-    TOK_KW_CHAR,
-    TOK_KW_CONST,
-    TOK_KW_CONTINUE,
-    TOK_KW_DEFAULT,
-    TOK_KW_DO,
-    TOK_KW_DOUBLE,
-    TOK_KW_ELSE,
-    TOK_KW_ENUM,
-    TOK_KW_EXTERN,
-    TOK_KW_FLOAT,
-    TOK_KW_FOR,
-    TOK_KW_GOTO,
-    TOK_KW_IF,
-    TOK_KW_INLINE,
-    TOK_KW_INT,
-    TOK_KW_LONG,
-    TOK_KW_REGISTER,
-    TOK_KW_RESTRICT,
-    TOK_KW_RETURN,
-    TOK_KW_SHORT,
-    TOK_KW_SIGNED,
-    TOK_KW_SIZEOF,
-    TOK_KW_STATIC,
-    TOK_KW_STRUCT,
-    TOK_KW_SWITCH,
-    TOK_KW_TYPEDEF,
-    TOK_KW_UNION,
-    TOK_KW_UNSIGNED,
-    TOK_KW_VOID,
-    TOK_KW_VOLATILE,
-    TOK_KW_WHILE,
+    TOK_KW_AUTO,     /**< The @c auto keyword. */
+    TOK_KW_BREAK,    /**< The @c break keyword. */
+    TOK_KW_CASE,     /**< The @c case keyword. */
+    TOK_KW_CHAR,     /**< The @c char keyword. */
+    TOK_KW_CONST,    /**< The @c const keyword. */
+    TOK_KW_CONTINUE, /**< The @c continue keyword. */
+    TOK_KW_DEFAULT,  /**< The @c default keyword. */
+    TOK_KW_DO,       /**< The @c do keyword. */
+    TOK_KW_DOUBLE,   /**< The @c double keyword. */
+    TOK_KW_ELSE,     /**< The @c else keyword. */
+    TOK_KW_ENUM,     /**< The @c enum keyword. */
+    TOK_KW_EXTERN,   /**< The @c extern keyword. */
+    TOK_KW_FLOAT,    /**< The @c float keyword. */
+    TOK_KW_FOR,      /**< The @c for keyword. */
+    TOK_KW_GOTO,     /**< The @c goto keyword. */
+    TOK_KW_IF,       /**< The @c if keyword. */
+    TOK_KW_INLINE,   /**< The @c inline keyword. */
+    TOK_KW_INT,      /**< The @c int keyword. */
+    TOK_KW_LONG,     /**< The @c long keyword. */
+    TOK_KW_REGISTER, /**< The @c register keyword. */
+    TOK_KW_RESTRICT, /**< The @c restrict keyword. */
+    TOK_KW_RETURN,   /**< The @c return keyword. */
+    TOK_KW_SHORT,    /**< The @c short keyword. */
+    TOK_KW_SIGNED,   /**< The @c signed keyword. */
+    TOK_KW_SIZEOF,   /**< The @c sizeof keyword. */
+    TOK_KW_STATIC,   /**< The @c static keyword. */
+    TOK_KW_STRUCT,   /**< The @c struct keyword. */
+    TOK_KW_SWITCH,   /**< The @c switch keyword. */
+    TOK_KW_TYPEDEF,  /**< The @c typedef keyword. */
+    TOK_KW_UNION,    /**< The @c union keyword. */
+    TOK_KW_UNSIGNED, /**< The @c unsigned keyword. */
+    TOK_KW_VOID,     /**< The @c void keyword. */
+    TOK_KW_VOLATILE, /**< The @c volatile keyword. */
+    TOK_KW_WHILE,    /**< The @c while keyword. */
     /** @} */
 
     /** @name C99 and C11 keywords */
     /** @{ */
-    TOK_KW_BOOL,
-    TOK_KW_COMPLEX,
-    TOK_KW_IMAGINARY,
-    TOK_KW_ALIGNAS,
-    TOK_KW_ALIGNOF,
-    TOK_KW_ATOMIC,
-    TOK_KW_GENERIC,
-    TOK_KW_NORETURN,
-    TOK_KW_STATIC_ASSERT,
-    TOK_KW_THREAD_LOCAL,
+    TOK_KW_BOOL,          /**< The @c _Bool keyword. */
+    TOK_KW_COMPLEX,       /**< The @c _Complex keyword. */
+    TOK_KW_IMAGINARY,     /**< The @c _Imaginary keyword. */
+    TOK_KW_ALIGNAS,       /**< The @c _Alignas keyword. */
+    TOK_KW_ALIGNOF,       /**< The @c _Alignof keyword. */
+    TOK_KW_ATOMIC,        /**< The @c _Atomic keyword. */
+    TOK_KW_GENERIC,       /**< The @c _Generic keyword. */
+    TOK_KW_NORETURN,      /**< The @c _Noreturn keyword. */
+    TOK_KW_STATIC_ASSERT, /**< The @c _Static_assert keyword. */
+    TOK_KW_THREAD_LOCAL,  /**< The @c _Thread_local keyword. */
     /** @} */
 
     /** @name Special tokens */
@@ -183,11 +185,11 @@ typedef enum {
      *  Malformed input is reported with these tokens instead of failing.
      */
     /** @{ */
-    TOK_INVALID,              /**< Unrecognized character or oversized lexeme. */
-    TOK_INVALID_NUMBER,       /**< Malformed numeric literal. */
-    TOK_INVALID_STR,          /**< Malformed or unterminated string literal. */
-    TOK_INVALID_CHAR,         /**< Malformed or unterminated character literal. */
-    TOK_INVALID_SUFFIX,       /**< Invalid suffix on a numeric literal. */
+    TOK_INVALID,        /**< Unrecognized character or oversized lexeme. */
+    TOK_INVALID_NUMBER, /**< Malformed numeric literal. */
+    TOK_INVALID_STR,    /**< Malformed or unterminated string literal. */
+    TOK_INVALID_CHAR,   /**< Malformed or unterminated character literal. */
+    TOK_INVALID_SUFFIX, /**< Invalid suffix on a numeric literal. */
     TOK_UNTERMINATED_COMMENT, /**< Block comment that is never closed. */
     /** @} */
 } TokenType;
@@ -197,6 +199,8 @@ typedef enum {
  *
  * The structure holds its text inline, so it can be copied by value and
  * never needs to be freed.
+ *
+ * @todo Add an error code or message for tokens that report invalid input.
  */
 typedef struct {
     /** Kind of token, one of the values of TokenType. */
@@ -222,12 +226,7 @@ typedef struct {
     /** Line where the token starts, counting from 1. */
     int line;
 
-    /**
-     * Column of the first character of the token, counting from 1.
-     *
-     * @todo Add an error code or message for tokens that report invalid
-     *       input.
-     */
+    /** Column of the first character of the token, counting from 1. */
     int col;
 } Token;
 
