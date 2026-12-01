@@ -47,9 +47,19 @@ uninstall:
 	rm -f $(PREFIX)/lib/liblexer.a
 	rm -rf $(PREFIX)/include/lexer
 
+docs:
+	doxygen Doxyfile
+
+docs-open: docs
+	xdg-open docs/html/index.html
+
+docs-clean:
+	rm -rf docs
+
 clean:
 	rm -rf $(BUILD)
 
 -include $(OBJ:.o=.d)
 
-.PHONY: all demo run install clean
+.PHONY: all demo run install clean docs docs-open docs-clean
+

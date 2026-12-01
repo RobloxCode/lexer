@@ -38,30 +38,6 @@ bool is_digit(const int c) {
     return c >= '0' && c <= '9';
 }
 
-bool is_number(const char *s) {
-    if (s == NULL || *s == '\0') {
-        return false;
-    }
-
-    char *end;
-    errno = 0;
-    strtod(s, &end);
-
-    if (end == s) {
-        return false;
-    }
-
-    if (errno == ERANGE) {
-        return false;
-    }
-
-    while (isspace((unsigned char)*end)) {
-        end++;
-    }
-
-    return *end == '\0';
-}
-
 bool is_letter(const int c) {
     return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
 }

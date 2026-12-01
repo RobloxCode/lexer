@@ -1,0 +1,104 @@
+# Doxyfile for the C lexer library.
+#
+# Only the options that differ from Doxygen's defaults are listed.
+# Run `make docs` (or `doxygen Doxyfile`) from the repo root.
+# Output: docs/html/index.html
+#
+# To see every option: doxygen -g Doxyfile.full
+
+#---------------------------------------------------------------------------
+# Project
+#---------------------------------------------------------------------------
+PROJECT_NAME           = "C Lexer"
+PROJECT_BRIEF          = "A small lexer for C source files"
+PROJECT_NUMBER         = 0.1.0
+OUTPUT_DIRECTORY       = docs
+
+#---------------------------------------------------------------------------
+# Language / parsing
+#---------------------------------------------------------------------------
+OPTIMIZE_OUTPUT_FOR_C  = YES
+MARKDOWN_SUPPORT       = YES
+AUTOLINK_SUPPORT       = YES
+TAB_SIZE               = 4
+
+#---------------------------------------------------------------------------
+# What gets documented
+#---------------------------------------------------------------------------
+# Public API only. For internal docs, see Doxyfile.internal below.
+INPUT                  = include README.md
+FILE_PATTERNS          = *.h *.md
+RECURSIVE              = YES
+USE_MDFILE_AS_MAINPAGE = README.md
+
+# Keep EXTRACT_ALL off so that missing docs show up as warnings.
+EXTRACT_ALL            = NO
+# token_arr_get(), token_arr_swap() and token_arr_len() are `static inline`
+# in the header. Without this they would be left out of the docs.
+EXTRACT_STATIC         = YES
+EXTRACT_PRIVATE        = NO
+
+#---------------------------------------------------------------------------
+# Preprocessor
+#---------------------------------------------------------------------------
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+# LEXER_WARN_UNUSED sits after the function declarator, which confuses the
+# parser, so it is expanded to nothing. Its own @def block is still emitted.
+PREDEFINED             = LEXER_WARN_UNUSED=
+
+#---------------------------------------------------------------------------
+# Warnings
+#---------------------------------------------------------------------------
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_IF_INCOMPLETE_DOC = YES
+WARN_NO_PARAMDOC       = YES
+# Turn this on in CI once the warning list is clean:
+WARN_AS_ERROR          = NO
+WARN_FORMAT            = "$file:$line: $text"
+
+#---------------------------------------------------------------------------
+# Source browsing
+#---------------------------------------------------------------------------
+SOURCE_BROWSER         = NO
+INLINE_SOURCES         = NO
+STRIP_CODE_COMMENTS    = YES
+REFERENCED_BY_RELATION = NO
+REFERENCES_RELATION    = NO
+
+#---------------------------------------------------------------------------
+# Output
+#---------------------------------------------------------------------------
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_DYNAMIC_SECTIONS  = YES
+GENERATE_TREEVIEW      = YES
+GENERATE_LATEX         = NO
+GENERATE_XML           = NO
+GENERATE_MAN           = NO
+
+#---------------------------------------------------------------------------
+# Diagrams (needs graphviz: sudo apt install graphviz)
+#---------------------------------------------------------------------------
+HAVE_DOT               = NO
+INCLUDE_GRAPH          = NO
+INCLUDED_BY_GRAPH      = NO
+
+#---------------------------------------------------------------------------
+# Internal docs (optional)
+#---------------------------------------------------------------------------
+# Save the lines below as Doxyfile.internal and run
+# `doxygen Doxyfile.internal` to also document src/:
+#
+#   @INCLUDE               = Doxyfile
+#   PROJECT_NAME           = "C Lexer (internals)"
+#   OUTPUT_DIRECTORY       = docs-internal
+#   INPUT                  = include src README.md
+#   EXTRACT_ALL            = YES
+#   EXTRACT_STATIC         = YES
+#   FILE_PATTERNS          = *.h *.c *.md
+#   WARN_IF_UNDOCUMENTED   = NO

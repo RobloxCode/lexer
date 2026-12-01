@@ -46,31 +46,6 @@ static void test_is_letter(void) {
     ASSERT_FALSE(is_letter(EOF));
 }
 
-static void test_is_number(void) {
-    static const NumberCase cases[] = {
-        {"12345", true},     {"+12345", true},  {"-12345", true},
-        {"1.2345", true},    {"0", true},       {"007", true},
-        {"  12345  ", true}, {"u12345", false}, {"1.2.3.4.5", false},
-        {"12345;", false},   {"", false},       {" ", false},
-        {"+", false},        {"-", false},      {"3.", true},
-        {".", false},        {".3", true},      {"1..2", false},
-        {"--1", false},      {"1-", false},
-    };
-
-    for (size_t i = 0; i < sizeof cases / sizeof cases[0]; ++i) {
-        bool actual = is_number(cases[i].input);
-
-        tests_run++;
-        if (actual != cases[i].expected) {
-            TEST_FAIL("is_number(\"%s\") returned %s, expected %s",
-                      cases[i].input, actual ? "true" : "false",
-                      cases[i].expected ? "true" : "false");
-        } else {
-            TEST_PASS(cases[i].input);
-        }
-    }
-}
-
 static void test_is_keyword(void) {
     size_t idx = 0;
 
@@ -164,7 +139,6 @@ static void test_definition_table_matches_the_enum(void) {
 int main(void) {
     RUN_TEST(test_is_digit);
     RUN_TEST(test_is_letter);
-    RUN_TEST(test_is_number);
     RUN_TEST(test_is_keyword);
     RUN_TEST(test_is_operator);
     RUN_TEST(test_token_type_to_str);

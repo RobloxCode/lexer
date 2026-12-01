@@ -10,7 +10,6 @@
 void token_init_type(Token *t, TokenType type, const StrBuf *word,
                      const int line, const int col);
 
-bool is_number(const char *s);
 bool is_digit(const int c);
 bool is_letter(const int c);
 bool is_operator(const char *s, size_t *found_idx);
