@@ -18,3 +18,5 @@ compile_commands.json
 *.swp
 *~
 .DS_Store
+docs/
+docs-internal/

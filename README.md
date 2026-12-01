@@ -11,6 +11,7 @@ API, so you can clone it, build it, and use it from your own `main.c`.
 
 - GCC or Clang with C11 support
 - GNU make
+- Doxygen (optional, only to generate the documentation)
 
 ## Clone and build
 
@@ -67,6 +68,36 @@ token array and token definitions.
 The returned `TokenArr` is owned by the `Lexer`. Treat it as read-only and only
 use it until you call `lexer_deinit(&lexer)`, which releases the tokens and sets
 `lexer` to `NULL`.
+
+## Documentation
+
+The full API reference (every function, type, token kind and error code) is
+written as Doxygen comments in the headers under `include/lexer/`. You can
+generate it as a local HTML site from the root of the repository:
+
+```sh
+make docs         # generates the HTML
+make docs-open    # generates it and opens it in your browser
+make docs-clean   # deletes the generated files
+```
+
+On Debian and Ubuntu, install Doxygen with `sudo apt install doxygen`. The
+site is written to `docs/html/`, and its front page is `docs/html/index.html`.
+If `make docs-open` cannot open a browser (for example over SSH or on WSL),
+open that file by hand.
+
+The generated files are not stored in the repository, so run `make docs` once
+after cloning. The settings live in the `Doxyfile` at the root.
+
+By default the site covers only the public API. To also document the
+internals under `src/` (string buffer, token table, scanner helpers), run:
+
+```sh
+doxygen Doxyfile.internal
+```
+
+This writes to `docs-internal/html/` instead, so it never overwrites the
+public documentation.
 
 ## Using the library
 
@@ -148,12 +179,12 @@ echo | cc -E -Wp,-v -x c -
 
 The `#include <...> search starts here:` section of the output lists them.
 
-To remove an installation, delete those files by hand (the Makefile has no
-uninstall target):
+To remove an installation, run `make uninstall` with the same prefix you
+installed with:
 
 ```sh
-rm -f "$PREFIX/lib/liblexer.a"
-rm -rf "$PREFIX/include/lexer"
+sudo make uninstall                      # default prefix
+make uninstall PREFIX="$HOME/.local"     # custom prefix
 ```
 
 ## Editor setup

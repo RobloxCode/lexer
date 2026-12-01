@@ -78,15 +78,18 @@ bool all_letters(const char *items, const size_t len) {
 
 void token_init_type(Token *t, TokenType type, const StrBuf *word,
                      const int line, const int col) {
+    size_t len = strlen(word->items);
+
     t->type = type;
 
-    if (strlen(word->items) >= TOKEN_LEXEME_MAX_CAP) {
-        fprintf(stderr, "word too long!!\ncould not tokenize: %s\n",
-                word->items);
-        exit(1);
+    if (len >= TOKEN_LEXEME_MAX_CAP) {
+        fprintf(stderr, "%d:%d: lexeme too long, truncated\n", line, col);
+        len = TOKEN_LEXEME_MAX_CAP - 1;
+        t->type = TOK_INVALID;
     }
 
-    strcpy(t->lexeme, word->items);
+    memcpy(t->lexeme, word->items, len);
+    t->lexeme[len] = '\0';
     t->line = line;
     t->col = col;
 }

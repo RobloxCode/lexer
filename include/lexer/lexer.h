@@ -31,8 +31,9 @@
  * - If the file cannot be opened, or lexing cannot complete,
  *   lexer_lex() returns NULL.
  * - Malformed input does not cause a failure. It is reported in the token
- *   stream as a TOK_INVALID, TOK_INVALID_STR, TOK_INVALID_CHAR or
- *   TOK_INVALID_NUMBER token.
+ *   stream as one of the error tokens: TOK_INVALID, TOK_INVALID_NUMBER,
+ *   TOK_INVALID_STR, TOK_INVALID_CHAR, TOK_INVALID_SUFFIX or
+ *   TOK_UNTERMINATED_COMMENT.
  * - If memory is exhausted, the program is terminated. The library never
  *   returns NULL because of an allocation failure.
  */
@@ -54,10 +55,12 @@ typedef struct Lexer Lexer;
 /**
  * @brief Reads a file and splits its contents into tokens.
  *
- * Whitespace and comments are skipped. Malformed input does not make the
- * call fail; it is reported as a token of type TOK_INVALID,
- * TOK_INVALID_STR, TOK_INVALID_CHAR or TOK_INVALID_NUMBER so that the
- * caller can inspect and report it.
+ * Whitespace and comments are skipped, except for a block comment that is
+ * never closed, which is reported as TOK_UNTERMINATED_COMMENT. Malformed
+ * input does not make the call fail; it is reported as one of the error
+ * tokens (TOK_INVALID, TOK_INVALID_NUMBER, TOK_INVALID_STR,
+ * TOK_INVALID_CHAR, TOK_INVALID_SUFFIX or TOK_UNTERMINATED_COMMENT) so
+ * that the caller can inspect and report it.
  *
  * @pre  @p path is a non-NULL, null-terminated string.
  * @post On success, the caller owns the returned Lexer and must release it
