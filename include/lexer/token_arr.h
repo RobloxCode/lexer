@@ -46,9 +46,9 @@
  *        ignored. Expands to nothing on other compilers.
  */
 #if defined(__GNUC__) || defined(__clang__)
-    #define LEXER_WARN_UNUSED __attribute__((warn_unused_result))
+#define LEXER_WARN_UNUSED __attribute__((warn_unused_result))
 #else
-    #define LEXER_WARN_UNUSED
+#define LEXER_WARN_UNUSED
 #endif
 
 #ifdef __cplusplus
@@ -202,7 +202,8 @@ static inline TokenArrStatus token_arr_swap(TokenArr *token_arr, size_t index1,
                                             size_t index2) LEXER_WARN_UNUSED;
 
 static inline TokenArrStatus token_arr_swap(TokenArr *token_arr, size_t index1,
-                                            size_t index2) {
+                                            size_t index2)
+{
     if (!token_arr) {
         return TOKENARR_WRONG_PTR;
     }
@@ -270,7 +271,8 @@ static inline TokenArrStatus token_arr_get(const TokenArr *token_arr,
                                            Token *buff) LEXER_WARN_UNUSED;
 
 static inline TokenArrStatus token_arr_get(const TokenArr *token_arr,
-                                           size_t index, Token *buff) {
+                                           size_t index, Token *buff)
+{
     if (!token_arr || !buff) {
         return TOKENARR_WRONG_PTR;
     }
@@ -290,7 +292,8 @@ static inline TokenArrStatus token_arr_get(const TokenArr *token_arr,
  *
  * @return Number of valid tokens, or 0 if @p ta is NULL.
  */
-static inline size_t token_arr_len(const TokenArr *ta) {
+static inline size_t token_arr_len(const TokenArr *ta)
+{
     if (!ta) {
         return 0;
     }

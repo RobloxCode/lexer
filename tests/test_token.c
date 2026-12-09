@@ -14,7 +14,8 @@ typedef struct {
     bool expected;
 } NumberCase;
 
-static void test_is_digit(void) {
+static void test_is_digit(void)
+{
     for (int c = '0'; c <= '9'; ++c) {
         ASSERT_TRUE(is_digit(c));
     }
@@ -27,7 +28,8 @@ static void test_is_digit(void) {
     ASSERT_FALSE(is_digit(EOF));
 }
 
-static void test_is_letter(void) {
+static void test_is_letter(void)
+{
     for (int c = 'a'; c <= 'z'; ++c) {
         ASSERT_TRUE(is_letter(c));
     }
@@ -46,7 +48,8 @@ static void test_is_letter(void) {
     ASSERT_FALSE(is_letter(EOF));
 }
 
-static void test_is_keyword(void) {
+static void test_is_keyword(void)
+{
     size_t idx = 0;
 
     ASSERT_TRUE(is_keyword("int", &idx));
@@ -69,7 +72,8 @@ static void test_is_keyword(void) {
     ASSERT_FALSE(is_keyword("", NULL));
 }
 
-static void test_is_operator(void) {
+static void test_is_operator(void)
+{
     size_t idx = 0;
 
     ASSERT_TRUE(is_operator("+", &idx));
@@ -89,7 +93,8 @@ static void test_is_operator(void) {
     ASSERT_FALSE(is_operator("", NULL));
 }
 
-static void test_token_type_to_str(void) {
+static void test_token_type_to_str(void)
+{
     ASSERT_STR_EQ(token_type_to_str(TOK_PLUS), "PLUS");
     ASSERT_STR_EQ(token_type_to_str(TOK_KW_INT), "KW_INT");
     ASSERT_STR_EQ(token_type_to_str(TOK_EOF), "EOF");
@@ -99,7 +104,8 @@ static void test_token_type_to_str(void) {
     ASSERT_STR_EQ(token_type_to_str((TokenType)9999), "UNKNOWN");
 }
 
-static void test_token_init_type(void) {
+static void test_token_init_type(void)
+{
     StrBuf word;
     strbuf_init(&word);
     ASSERT_EQ_INT(strbuf_push(&word, 'a'), 0);
@@ -119,7 +125,8 @@ static void test_token_init_type(void) {
  * If someone adds an enum value and forgets the table entry (or the reverse),
  * lookups silently return the wrong data. This catches that.
  */
-static void test_definition_table_matches_the_enum(void) {
+static void test_definition_table_matches_the_enum(void)
+{
     ASSERT_EQ_SIZE(tok_definitions_len, (size_t)TOK_UNTERMINATED_COMMENT + 1);
 
     for (size_t i = 0; i < tok_definitions_len; ++i) {
@@ -136,7 +143,8 @@ static void test_definition_table_matches_the_enum(void) {
     }
 }
 
-int main(void) {
+int main(void)
+{
     RUN_TEST(test_is_digit);
     RUN_TEST(test_is_letter);
     RUN_TEST(test_is_keyword);

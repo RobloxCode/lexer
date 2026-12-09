@@ -20,9 +20,9 @@ static int tests_run = 0;
 static int tests_failed = 0;
 
 #ifdef TEST_VERBOSE
-    #define TEST_PASS(msg) printf("  [PASS] %s\n", msg)
+#define TEST_PASS(msg) printf("  [PASS] %s\n", msg)
 #else
-    #define TEST_PASS(msg) ((void)0)
+#define TEST_PASS(msg) ((void)0)
 #endif
 
 #define TEST_FAIL(...)                                                         \
@@ -92,7 +92,7 @@ static int tests_failed = 0;
         }                                                                      \
     } while (0)
 
-#define ASSERT_NULL(ptr)     ASSERT_TRUE((ptr) == NULL)
+#define ASSERT_NULL(ptr) ASSERT_TRUE((ptr) == NULL)
 #define ASSERT_NOT_NULL(ptr) ASSERT_TRUE((ptr) != NULL)
 
 /*
@@ -117,7 +117,8 @@ static int tests_failed = 0;
     } while (0)
 
 /* Prints the totals and returns the process exit code. */
-static int test_summary(void) {
+static int test_summary(void)
+{
     printf("\nTests run:    %d\n", tests_run);
     printf("Tests passed: %d\n", tests_run - tests_failed);
     printf("Tests failed: %d\n", tests_failed);
