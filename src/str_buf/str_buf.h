@@ -46,7 +46,7 @@
 typedef struct {
     char items[STR_BUF_MAX_CAP]; /**< Characters of the string, always
                                       null-terminated. */
-    size_t count;                /**< Number of characters stored, which is
+    size_t count; /**< Number of characters stored, which is
                                       also the index where the next one goes. */
 } StrBuf;
 
