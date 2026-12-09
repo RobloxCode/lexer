@@ -2,7 +2,8 @@
 
 #include <string.h>
 
-void strbuf_init(StrBuf *sb) {
+void strbuf_init(StrBuf *sb)
+{
     if (!sb) {
         return;
     }
@@ -11,7 +12,8 @@ void strbuf_init(StrBuf *sb) {
     sb->count = 0;
 }
 
-int strbuf_push(StrBuf *sb, const int c) {
+int strbuf_push(StrBuf *sb, const int c)
+{
     if (!sb || sb->count >= STR_BUF_MAX_CAP - 1) {
         return 1;
     }
@@ -21,7 +23,8 @@ int strbuf_push(StrBuf *sb, const int c) {
     return 0;
 }
 
-int strbuf_set(StrBuf *sb, const char c, const size_t i) {
+int strbuf_set(StrBuf *sb, const char c, const size_t i)
+{
     if (!sb || i >= STR_BUF_MAX_CAP - 1) {
         return 1;
     }
@@ -30,7 +33,8 @@ int strbuf_set(StrBuf *sb, const char c, const size_t i) {
     return 0;
 }
 
-void strbuf_clear(StrBuf *sb) {
+void strbuf_clear(StrBuf *sb)
+{
     if (!sb) {
         return;
     }
@@ -39,7 +43,8 @@ void strbuf_clear(StrBuf *sb) {
     sb->count = 0;
 }
 
-int strbuf_push_str(StrBuf *sb, const char *s) {
+int strbuf_push_str(StrBuf *sb, const char *s)
+{
     if (!sb || !s) {
         return 1;
     }

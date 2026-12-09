@@ -1,5 +1,6 @@
 #include <stdio.h>
-int main(void) {
+int main(void)
+{
     int thisisaverylongvariablenamebecauesiwantittobeverylong;
     int num = 1083;
     int num2 = 1083L;

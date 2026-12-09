@@ -44,62 +44,62 @@ extern "C" {
 typedef enum {
     /** @name Delimiters */
     /** @{ */
-    TOK_LPAREN,    /**< Left parenthesis. */
-    TOK_RPAREN,    /**< Right parenthesis. */
-    TOK_LBRACE,    /**< Left brace. */
-    TOK_RBRACE,    /**< Right brace. */
-    TOK_LBRACKET,  /**< Left bracket. */
-    TOK_RBRACKET,  /**< Right bracket. */
-    TOK_COMMA,     /**< Comma. */
-    TOK_DOT,       /**< Dot. */
-    TOK_COLON,     /**< Colon. */
+    TOK_LPAREN, /**< Left parenthesis. */
+    TOK_RPAREN, /**< Right parenthesis. */
+    TOK_LBRACE, /**< Left brace. */
+    TOK_RBRACE, /**< Right brace. */
+    TOK_LBRACKET, /**< Left bracket. */
+    TOK_RBRACKET, /**< Right bracket. */
+    TOK_COMMA, /**< Comma. */
+    TOK_DOT, /**< Dot. */
+    TOK_COLON, /**< Colon. */
     TOK_SEMICOLON, /**< Semicolon. */
     /** @} */
 
     /** @name Arithmetic operators */
     /** @{ */
-    TOK_PLUS,   /**< Addition or unary plus. */
-    TOK_MINUS,  /**< Subtraction or unary minus. */
-    TOK_STAR,   /**< Multiplication or pointer symbol. */
-    TOK_SLASH,  /**< Division. */
+    TOK_PLUS, /**< Addition or unary plus. */
+    TOK_MINUS, /**< Subtraction or unary minus. */
+    TOK_STAR, /**< Multiplication or pointer symbol. */
+    TOK_SLASH, /**< Division. */
     TOK_MODULO, /**< Remainder. */
     /** @} */
 
     /** @name Assignment operators */
     /** @{ */
-    TOK_ASSIGN,         /**< Plain assignment. */
-    TOK_ADD_ASSIGN,     /**< Addition assignment. */
-    TOK_SUB_ASSIGN,     /**< Subtraction assignment. */
-    TOK_MUL_ASSIGN,     /**< Multiplication assignment. */
-    TOK_DIV_ASSIGN,     /**< Division assignment. */
-    TOK_MOD_ASSIGN,     /**< Remainder assignment. */
+    TOK_ASSIGN, /**< Plain assignment. */
+    TOK_ADD_ASSIGN, /**< Addition assignment. */
+    TOK_SUB_ASSIGN, /**< Subtraction assignment. */
+    TOK_MUL_ASSIGN, /**< Multiplication assignment. */
+    TOK_DIV_ASSIGN, /**< Division assignment. */
+    TOK_MOD_ASSIGN, /**< Remainder assignment. */
     TOK_BIT_AND_ASSIGN, /**< Bitwise AND assignment. */
-    TOK_BIT_OR_ASSIGN,  /**< Bitwise OR assignment. */
+    TOK_BIT_OR_ASSIGN, /**< Bitwise OR assignment. */
     TOK_BIT_XOR_ASSIGN, /**< Bitwise XOR assignment. */
-    TOK_LSHIFT_ASSIGN,  /**< Left shift assignment. */
-    TOK_RSHIFT_ASSIGN,  /**< Right shift assignment. */
+    TOK_LSHIFT_ASSIGN, /**< Left shift assignment. */
+    TOK_RSHIFT_ASSIGN, /**< Right shift assignment. */
     /** @} */
 
     /** @name Bitwise operators */
     /** @{ */
-    TOK_LSHIFT,  /**< Left shift. */
-    TOK_RSHIFT,  /**< Right shift. */
+    TOK_LSHIFT, /**< Left shift. */
+    TOK_RSHIFT, /**< Right shift. */
     TOK_BIT_AND, /**< Bitwise AND or address-of. */
-    TOK_BIT_OR,  /**< Bitwise OR. */
+    TOK_BIT_OR, /**< Bitwise OR. */
     TOK_BIT_NOT, /**< Bitwise NOT. */
     TOK_BIT_XOR, /**< Bitwise XOR. */
     /** @} */
 
     /** @name Logical and comparison operators */
     /** @{ */
-    TOK_AND,        /**< Logical AND. */
-    TOK_OR,         /**< Logical OR. */
-    TOK_NOT,        /**< Logical NOT. */
-    TOK_EQ,         /**< Equality. */
-    TOK_NOT_EQ,     /**< Inequality. */
-    TOK_LESS,       /**< Less than. */
-    TOK_GREATER,    /**< Greater than. */
-    TOK_LESS_EQ,    /**< Less than or equal to. */
+    TOK_AND, /**< Logical AND. */
+    TOK_OR, /**< Logical OR. */
+    TOK_NOT, /**< Logical NOT. */
+    TOK_EQ, /**< Equality. */
+    TOK_NOT_EQ, /**< Inequality. */
+    TOK_LESS, /**< Less than. */
+    TOK_GREATER, /**< Greater than. */
+    TOK_LESS_EQ, /**< Less than or equal to. */
     TOK_GREATER_EQ, /**< Greater than or equal to. */
     /** @} */
 
@@ -115,69 +115,69 @@ typedef enum {
     /** @name Literals */
     /** @{ */
     TOK_IDENTIFIER, /**< Identifier that is not a keyword. */
-    TOK_INTEGER,    /**< Integer literal. */
-    TOK_FLOAT,      /**< Floating-point literal. */
-    TOK_CHAR,       /**< Character literal. */
-    TOK_STRING,     /**< String literal. */
+    TOK_INTEGER, /**< Integer literal. */
+    TOK_FLOAT, /**< Floating-point literal. */
+    TOK_CHAR, /**< Character literal. */
+    TOK_STRING, /**< String literal. */
     /** @} */
 
     /** @name Core keywords (C89, plus inline and restrict from C99) */
     /** @{ */
-    TOK_KW_AUTO,     /**< The @c auto keyword. */
-    TOK_KW_BREAK,    /**< The @c break keyword. */
-    TOK_KW_CASE,     /**< The @c case keyword. */
-    TOK_KW_CHAR,     /**< The @c char keyword. */
-    TOK_KW_CONST,    /**< The @c const keyword. */
+    TOK_KW_AUTO, /**< The @c auto keyword. */
+    TOK_KW_BREAK, /**< The @c break keyword. */
+    TOK_KW_CASE, /**< The @c case keyword. */
+    TOK_KW_CHAR, /**< The @c char keyword. */
+    TOK_KW_CONST, /**< The @c const keyword. */
     TOK_KW_CONTINUE, /**< The @c continue keyword. */
-    TOK_KW_DEFAULT,  /**< The @c default keyword. */
-    TOK_KW_DO,       /**< The @c do keyword. */
-    TOK_KW_DOUBLE,   /**< The @c double keyword. */
-    TOK_KW_ELSE,     /**< The @c else keyword. */
-    TOK_KW_ENUM,     /**< The @c enum keyword. */
-    TOK_KW_EXTERN,   /**< The @c extern keyword. */
-    TOK_KW_FLOAT,    /**< The @c float keyword. */
-    TOK_KW_FOR,      /**< The @c for keyword. */
-    TOK_KW_GOTO,     /**< The @c goto keyword. */
-    TOK_KW_IF,       /**< The @c if keyword. */
-    TOK_KW_INLINE,   /**< The @c inline keyword. */
-    TOK_KW_INT,      /**< The @c int keyword. */
-    TOK_KW_LONG,     /**< The @c long keyword. */
+    TOK_KW_DEFAULT, /**< The @c default keyword. */
+    TOK_KW_DO, /**< The @c do keyword. */
+    TOK_KW_DOUBLE, /**< The @c double keyword. */
+    TOK_KW_ELSE, /**< The @c else keyword. */
+    TOK_KW_ENUM, /**< The @c enum keyword. */
+    TOK_KW_EXTERN, /**< The @c extern keyword. */
+    TOK_KW_FLOAT, /**< The @c float keyword. */
+    TOK_KW_FOR, /**< The @c for keyword. */
+    TOK_KW_GOTO, /**< The @c goto keyword. */
+    TOK_KW_IF, /**< The @c if keyword. */
+    TOK_KW_INLINE, /**< The @c inline keyword. */
+    TOK_KW_INT, /**< The @c int keyword. */
+    TOK_KW_LONG, /**< The @c long keyword. */
     TOK_KW_REGISTER, /**< The @c register keyword. */
     TOK_KW_RESTRICT, /**< The @c restrict keyword. */
-    TOK_KW_RETURN,   /**< The @c return keyword. */
-    TOK_KW_SHORT,    /**< The @c short keyword. */
-    TOK_KW_SIGNED,   /**< The @c signed keyword. */
-    TOK_KW_SIZEOF,   /**< The @c sizeof keyword. */
-    TOK_KW_STATIC,   /**< The @c static keyword. */
-    TOK_KW_STRUCT,   /**< The @c struct keyword. */
-    TOK_KW_SWITCH,   /**< The @c switch keyword. */
-    TOK_KW_TYPEDEF,  /**< The @c typedef keyword. */
-    TOK_KW_UNION,    /**< The @c union keyword. */
+    TOK_KW_RETURN, /**< The @c return keyword. */
+    TOK_KW_SHORT, /**< The @c short keyword. */
+    TOK_KW_SIGNED, /**< The @c signed keyword. */
+    TOK_KW_SIZEOF, /**< The @c sizeof keyword. */
+    TOK_KW_STATIC, /**< The @c static keyword. */
+    TOK_KW_STRUCT, /**< The @c struct keyword. */
+    TOK_KW_SWITCH, /**< The @c switch keyword. */
+    TOK_KW_TYPEDEF, /**< The @c typedef keyword. */
+    TOK_KW_UNION, /**< The @c union keyword. */
     TOK_KW_UNSIGNED, /**< The @c unsigned keyword. */
-    TOK_KW_VOID,     /**< The @c void keyword. */
+    TOK_KW_VOID, /**< The @c void keyword. */
     TOK_KW_VOLATILE, /**< The @c volatile keyword. */
-    TOK_KW_WHILE,    /**< The @c while keyword. */
+    TOK_KW_WHILE, /**< The @c while keyword. */
     /** @} */
 
     /** @name C99 and C11 keywords */
     /** @{ */
-    TOK_KW_BOOL,          /**< The @c _Bool keyword. */
-    TOK_KW_COMPLEX,       /**< The @c _Complex keyword. */
-    TOK_KW_IMAGINARY,     /**< The @c _Imaginary keyword. */
-    TOK_KW_ALIGNAS,       /**< The @c _Alignas keyword. */
-    TOK_KW_ALIGNOF,       /**< The @c _Alignof keyword. */
-    TOK_KW_ATOMIC,        /**< The @c _Atomic keyword. */
-    TOK_KW_GENERIC,       /**< The @c _Generic keyword. */
-    TOK_KW_NORETURN,      /**< The @c _Noreturn keyword. */
+    TOK_KW_BOOL, /**< The @c _Bool keyword. */
+    TOK_KW_COMPLEX, /**< The @c _Complex keyword. */
+    TOK_KW_IMAGINARY, /**< The @c _Imaginary keyword. */
+    TOK_KW_ALIGNAS, /**< The @c _Alignas keyword. */
+    TOK_KW_ALIGNOF, /**< The @c _Alignof keyword. */
+    TOK_KW_ATOMIC, /**< The @c _Atomic keyword. */
+    TOK_KW_GENERIC, /**< The @c _Generic keyword. */
+    TOK_KW_NORETURN, /**< The @c _Noreturn keyword. */
     TOK_KW_STATIC_ASSERT, /**< The @c _Static_assert keyword. */
-    TOK_KW_THREAD_LOCAL,  /**< The @c _Thread_local keyword. */
+    TOK_KW_THREAD_LOCAL, /**< The @c _Thread_local keyword. */
     /** @} */
 
     /** @name Special tokens */
     /** @{ */
-    TOK_EOF,         /**< End of the input. Its lexeme is empty. */
-    TOK_ARROW,       /**< Member access through a pointer. */
-    TOK_HASH,        /**< Hash symbol. */
+    TOK_EOF, /**< End of the input. Its lexeme is empty. */
+    TOK_ARROW, /**< Member access through a pointer. */
+    TOK_HASH, /**< Hash symbol. */
     TOK_CONDITIONAL, /**< Question mark of the conditional operator. */
     /** @} */
 
@@ -185,10 +185,10 @@ typedef enum {
      *  Malformed input is reported with these tokens instead of failing.
      */
     /** @{ */
-    TOK_INVALID,        /**< Unrecognized character or oversized lexeme. */
+    TOK_INVALID, /**< Unrecognized character or oversized lexeme. */
     TOK_INVALID_NUMBER, /**< Malformed numeric literal. */
-    TOK_INVALID_STR,    /**< Malformed or unterminated string literal. */
-    TOK_INVALID_CHAR,   /**< Malformed or unterminated character literal. */
+    TOK_INVALID_STR, /**< Malformed or unterminated string literal. */
+    TOK_INVALID_CHAR, /**< Malformed or unterminated character literal. */
     TOK_INVALID_SUFFIX, /**< Invalid suffix on a numeric literal. */
     TOK_UNTERMINATED_COMMENT, /**< Block comment that is never closed. */
     /** @} */

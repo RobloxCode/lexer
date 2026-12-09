@@ -36,24 +36,39 @@
  * @invariant cur_line >= 1 and cur_col >= 0
  */
 struct Lexer {
-    FILE *file;         /**< File being lexed. Closed by lexer_deinit(). */
+    /**< File being lexed. Closed by lexer_deinit(). */
+    FILE *file;
 
-    int cur;            /**< Character being looked at. */
-    int peek;           /**< Character right after @c cur. */
-    int peek2;          /**< Character right after @c peek. */
+    /**< Character being looked at. */
+    int cur;
 
-    int cur_line;       /**< Line where @c cur is, counting from 1. */
-    int cur_col;        /**< Column where @c cur is, counting from 1. A newline
-                             is reported at column 0 of the line it ends. */
+    /**< Character right after @c cur. */
+    int peek;
 
-    int tok_start_line; /**< Line where the token being read started. */
-    int tok_start_col;  /**< Column where the token being read started. */
+    /**< Character right after @c peek. */
+    int peek2;
 
-    StrBuf cur_word;    /**< Text of the token being read. */
-    bool overflow;      /**< true if @c cur_word filled up and some characters
-                             were dropped. */
+    /**< Line where @c cur is, counting from 1. */
+    int cur_line;
 
-    TokenArr *tokens;   /**< Tokens produced so far. Owned by the Lexer. */
+    /**< Column where @c cur is, counting from 1. A newline
+         is reported at column 0 of the line it ends. */
+    int cur_col;
+
+    /**< Line where the token being read started. */
+    int tok_start_line;
+
+    /**< Column where the token being read started. */
+    int tok_start_col;
+
+    /**< Text of the token being read. */
+    StrBuf cur_word;
+
+    /**< true if @c cur_word filled up and some characters
+         were dropped. */
+    bool overflow;
+
+    TokenArr *tokens; /**< Tokens produced so far. Owned by the Lexer. */
 };
 
 /**

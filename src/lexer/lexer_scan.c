@@ -10,12 +10,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define ARRAY_LENGTH(a)      (sizeof(a) / sizeof((a)[0]))
-#define STR_TOK_TYPE         "STRING"
-#define NUM_TOK_TYPE         "NUMBER"
+#define ARRAY_LENGTH(a) (sizeof(a) / sizeof((a)[0]))
+#define STR_TOK_TYPE "STRING"
+#define NUM_TOK_TYPE "NUMBER"
 #define INVALID_NUM_TOK_TYPE "INVALID NUMBER"
-#define C_LONGEST_OP_LEN     3
-#define SUFFIX_MAX_LEN       8
+#define C_LONGEST_OP_LEN 3
+#define SUFFIX_MAX_LEN 8
 
 typedef enum {
     HNS_INTEGER,
@@ -25,19 +25,22 @@ typedef enum {
     HNS_WRONG_NUMBER,
 } HandleNumberStatus;
 
-static const char *int_suffixes[] = {
-    "U",   "u",  "L",  "l",  "UL",  "Ul",  "uL",  "ul",  "LU",  "Lu",  "lU",
-    "ull", "lu", "LL", "ll", "ULL", "uLL", "Ull", "LLU", "LLu", "llU", "llu"};
+static const char *int_suffixes[] = { "U",   "u",   "L",   "l",   "UL",  "Ul",
+                                      "uL",  "ul",  "LU",  "Lu",  "lU",  "ull",
+                                      "lu",  "LL",  "ll",  "ULL", "uLL", "Ull",
+                                      "LLU", "LLu", "llU", "llu" };
 
-static const char *float_suffixes[] = {"f", "F", "l", "L"};
+static const char *float_suffixes[] = { "f", "F", "l", "L" };
 
-static void _push(Lexer *l, int c) {
+static void _push(Lexer *l, int c)
+{
     if (strbuf_push(&l->cur_word, c) != 0) {
         l->overflow = true;
     }
 }
 
-static void _emit_token(Lexer *l, const Token *token) {
+static void _emit_token(Lexer *l, const Token *token)
+{
     TokenArrStatus status = TOKENARR_OK;
 
     if ((status = token_arr_append(l->tokens, token)) != TOKENARR_OK) {
@@ -45,7 +48,8 @@ static void _emit_token(Lexer *l, const Token *token) {
     }
 }
 
-static void _emit_word(Lexer *l, TokenType type) {
+static void _emit_word(Lexer *l, TokenType type)
+{
     Token t;
 
     if (l->overflow) {
@@ -62,7 +66,8 @@ static void _emit_word(Lexer *l, TokenType type) {
     l->overflow = false;
 }
 
-static int _handle_str(Lexer *l) {
+static int _handle_str(Lexer *l)
+{
     lexer_advance(l);
 
     while (l->cur != EOF && l->cur != '"' && l->cur != '\n') {
@@ -82,11 +87,13 @@ static int _handle_str(Lexer *l) {
     return l->cur == '"' ? 0 : 1;
 }
 
-static bool _is_ident_char(int c) {
+static bool _is_ident_char(int c)
+{
     return is_letter(c) || is_digit(c) || c == '_';
 }
 
-static bool _in_list(const char *s, const char **list, const size_t len) {
+static bool _in_list(const char *s, const char **list, const size_t len)
+{
     for (size_t i = 0; i < len; ++i) {
         if (strcmp(s, list[i]) == 0) {
             return true;
@@ -96,7 +103,8 @@ static bool _in_list(const char *s, const char **list, const size_t len) {
     return false;
 }
 
-static HandleNumberStatus _handle_number(Lexer *l) {
+static HandleNumberStatus _handle_number(Lexer *l)
+{
     int dots = 0;
 
     while (is_digit(l->peek) || l->peek == '.') {
@@ -109,7 +117,7 @@ static HandleNumberStatus _handle_number(Lexer *l) {
         _push(l, l->cur);
     }
 
-    char suffix[SUFFIX_MAX_LEN] = {0};
+    char suffix[SUFFIX_MAX_LEN] = { 0 };
     size_t suff_len = 0;
 
     while (_is_ident_char(l->peek)) {
@@ -149,13 +157,15 @@ static HandleNumberStatus _handle_number(Lexer *l) {
     return dots ? HNS_FLOAT : HNS_INTEGER;
 }
 
-static void _handle_one_line_comment(Lexer *l) {
+static void _handle_one_line_comment(Lexer *l)
+{
     while (l->cur != EOF && l->cur != '\n') {
         lexer_advance(l);
     }
 }
 
-static int _handle_multiline_comment(Lexer *l) {
+static int _handle_multiline_comment(Lexer *l)
+{
     lexer_advance(l);
     lexer_advance(l);
 
@@ -178,7 +188,8 @@ static int _handle_multiline_comment(Lexer *l) {
     }
 }
 
-static void _handle_identifier(Lexer *l) {
+static void _handle_identifier(Lexer *l)
+{
     while (is_digit(l->peek) || is_letter(l->peek) || l->peek == '_') {
         _push(l, l->cur);
         lexer_advance(l);
@@ -187,7 +198,8 @@ static void _handle_identifier(Lexer *l) {
     _push(l, l->cur);
 }
 
-static void _scan_str(Lexer *l) {
+static void _scan_str(Lexer *l)
+{
     TokenType type = TOK_STRING;
 
     if (_handle_str(l) != 0) {
@@ -197,9 +209,10 @@ static void _scan_str(Lexer *l) {
     _emit_word(l, type);
 }
 
-static size_t _get_len_match_operator(const char *p, size_t *idx) {
+static size_t _get_len_match_operator(const char *p, size_t *idx)
+{
     for (size_t len = C_LONGEST_OP_LEN; len > 0; --len) {
-        char buf[C_LONGEST_OP_LEN + 1] = {0};
+        char buf[C_LONGEST_OP_LEN + 1] = { 0 };
         size_t i = 0;
 
         while (i < len && p[i]) {
@@ -215,9 +228,10 @@ static size_t _get_len_match_operator(const char *p, size_t *idx) {
     return 0;
 }
 
-static bool _try_scan_operator(Lexer *l) {
-    int look[C_LONGEST_OP_LEN] = {l->cur, l->peek, l->peek2};
-    char window[C_LONGEST_OP_LEN + 1] = {0};
+static bool _try_scan_operator(Lexer *l)
+{
+    int look[C_LONGEST_OP_LEN] = { l->cur, l->peek, l->peek2 };
+    char window[C_LONGEST_OP_LEN + 1] = { 0 };
 
     for (size_t i = 0; i < C_LONGEST_OP_LEN && look[i] != EOF; ++i) {
         window[i] = (char)look[i];
@@ -243,7 +257,8 @@ static bool _try_scan_operator(Lexer *l) {
     return true;
 }
 
-static void _scan_comment_or_op(Lexer *l) {
+static void _scan_comment_or_op(Lexer *l)
+{
     if (l->peek == '/') {
         _handle_one_line_comment(l);
         return;
@@ -261,37 +276,39 @@ static void _scan_comment_or_op(Lexer *l) {
     _try_scan_operator(l);
 }
 
-static void _scan_number(Lexer *l) {
+static void _scan_number(Lexer *l)
+{
     TokenType type = TOK_INVALID_NUMBER;
 
     HandleNumberStatus status = _handle_number(l);
 
     switch (status) {
-        case HNS_INTEGER:
-            type = TOK_INTEGER;
-            break;
+    case HNS_INTEGER:
+        type = TOK_INTEGER;
+        break;
 
-        case HNS_FLOAT:
-            type = TOK_FLOAT;
-            break;
+    case HNS_FLOAT:
+        type = TOK_FLOAT;
+        break;
 
-        case HNS_INCORRECT_FLOAT_NUMBER:
-            type = TOK_INVALID_NUMBER;
-            break;
+    case HNS_INCORRECT_FLOAT_NUMBER:
+        type = TOK_INVALID_NUMBER;
+        break;
 
-        case HNS_INCORRECT_INTEGER_SUFFIX:
-            type = TOK_INVALID_SUFFIX;
-            break;
+    case HNS_INCORRECT_INTEGER_SUFFIX:
+        type = TOK_INVALID_SUFFIX;
+        break;
 
-        case HNS_WRONG_NUMBER:
-            type = TOK_INVALID_NUMBER;
-            break;
+    case HNS_WRONG_NUMBER:
+        type = TOK_INVALID_NUMBER;
+        break;
     }
 
     _emit_word(l, type);
 }
 
-static void _scan_identifier(Lexer *l) {
+static void _scan_identifier(Lexer *l)
+{
     _handle_identifier(l);
 
     size_t found = 0;
@@ -304,12 +321,14 @@ static void _scan_identifier(Lexer *l) {
     _emit_word(l, type);
 }
 
-static void _scan_invalid_char(Lexer *l) {
+static void _scan_invalid_char(Lexer *l)
+{
     _push(l, l->cur);
     _emit_word(l, TOK_INVALID);
 }
 
-static int _handle_char(Lexer *l) {
+static int _handle_char(Lexer *l)
+{
     lexer_advance(l);
     size_t len = 0;
 
@@ -339,7 +358,8 @@ static int _handle_char(Lexer *l) {
     }
 }
 
-static void _scan_char(Lexer *l) {
+static void _scan_char(Lexer *l)
+{
     TokenType type = TOK_CHAR;
 
     if (_handle_char(l) != 0) {
@@ -349,42 +369,43 @@ static void _scan_char(Lexer *l) {
     _emit_word(l, type);
 }
 
-void scan_token(Lexer *l) {
+void scan_token(Lexer *l)
+{
     l->tok_start_line = l->cur_line;
     l->tok_start_col = l->cur_col;
 
     switch (l->cur) {
-        case ' ':
+    case ' ':
+        return;
+
+    case '\n':
+        return;
+
+    case '\t':
+        return;
+
+    case '\r':
+        return;
+
+    case '\'':
+        _scan_char(l);
+        return;
+
+    case '"':
+        _scan_str(l);
+        return;
+
+    case '/':
+        _scan_comment_or_op(l);
+        return;
+
+    default:
+        if (is_letter(l->cur) || l->cur == '_') {
+            _scan_identifier(l);
             return;
+        }
 
-        case '\n':
-            return;
-
-        case '\t':
-            return;
-
-        case '\r':
-            return;
-
-        case '\'':
-            _scan_char(l);
-            return;
-
-        case '"':
-            _scan_str(l);
-            return;
-
-        case '/':
-            _scan_comment_or_op(l);
-            return;
-
-        default:
-            if (is_letter(l->cur) || l->cur == '_') {
-                _scan_identifier(l);
-                return;
-            }
-
-            break;
+        break;
     }
 
     if (_try_scan_operator(l)) {

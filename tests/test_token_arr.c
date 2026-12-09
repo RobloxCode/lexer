@@ -6,7 +6,8 @@
 #include <string.h>
 
 /* Builds a Token whose line field identifies it, so order is easy to check. */
-static Token _make_token(TokenType type, int line) {
+static Token _make_token(TokenType type, int line)
+{
     Token t;
     memset(&t, 0, sizeof t);
 
@@ -16,7 +17,8 @@ static Token _make_token(TokenType type, int line) {
     return t;
 }
 
-static TokenArr *_make_arr_with_lines(size_t cap, int count) {
+static TokenArr *_make_arr_with_lines(size_t cap, int count)
+{
     TokenArr *arr = token_arr_init(cap);
     if (!arr) {
         return NULL;
@@ -33,7 +35,8 @@ static TokenArr *_make_arr_with_lines(size_t cap, int count) {
 }
 
 /* Returns the line stored at idx, or -1 if the index is invalid. */
-static int _line_at(const TokenArr *arr, size_t idx) {
+static int _line_at(const TokenArr *arr, size_t idx)
+{
     Token t;
 
     if (token_arr_get(arr, idx, &t) != TOKENARR_OK) {
@@ -43,7 +46,8 @@ static int _line_at(const TokenArr *arr, size_t idx) {
     return t.line;
 }
 
-static void test_init(void) {
+static void test_init(void)
+{
     TokenArr *arr = token_arr_init(10);
     REQUIRE_NOT_NULL(arr);
 
@@ -54,11 +58,13 @@ static void test_init(void) {
     ASSERT_EQ_INT(token_arr_deinit(&arr), TOKENARR_OK);
 }
 
-static void test_init_zero_capacity_fails(void) {
+static void test_init_zero_capacity_fails(void)
+{
     ASSERT_NULL(token_arr_init(0));
 }
 
-static void test_append_and_len(void) {
+static void test_append_and_len(void)
+{
     TokenArr *arr = _make_arr_with_lines(4, 3);
     REQUIRE_NOT_NULL(arr);
 
@@ -69,7 +75,8 @@ static void test_append_and_len(void) {
     ASSERT_EQ_INT(token_arr_deinit(&arr), TOKENARR_OK);
 }
 
-static void test_append_grows_past_capacity(void) {
+static void test_append_grows_past_capacity(void)
+{
     TokenArr *arr = _make_arr_with_lines(2, 100);
     REQUIRE_NOT_NULL(arr);
 
@@ -86,7 +93,8 @@ static void test_append_grows_past_capacity(void) {
     ASSERT_EQ_INT(token_arr_deinit(&arr), TOKENARR_OK);
 }
 
-static void test_append_copies_the_token(void) {
+static void test_append_copies_the_token(void)
+{
     TokenArr *arr = token_arr_init(2);
     REQUIRE_NOT_NULL(arr);
 
@@ -105,7 +113,8 @@ static void test_append_copies_the_token(void) {
     ASSERT_EQ_INT(token_arr_deinit(&arr), TOKENARR_OK);
 }
 
-static void test_append_null_arguments(void) {
+static void test_append_null_arguments(void)
+{
     TokenArr *arr = token_arr_init(2);
     REQUIRE_NOT_NULL(arr);
 
@@ -118,7 +127,8 @@ static void test_append_null_arguments(void) {
     ASSERT_EQ_INT(token_arr_deinit(&arr), TOKENARR_OK);
 }
 
-static void test_get(void) {
+static void test_get(void)
+{
     TokenArr *arr = _make_arr_with_lines(4, 3);
     REQUIRE_NOT_NULL(arr);
 
@@ -134,7 +144,8 @@ static void test_get(void) {
     ASSERT_EQ_INT(token_arr_deinit(&arr), TOKENARR_OK);
 }
 
-static void test_swap(void) {
+static void test_swap(void)
+{
     TokenArr *arr = _make_arr_with_lines(4, 3);
     REQUIRE_NOT_NULL(arr);
 
@@ -154,7 +165,8 @@ static void test_swap(void) {
     ASSERT_EQ_INT(token_arr_deinit(&arr), TOKENARR_OK);
 }
 
-static void test_remove_first(void) {
+static void test_remove_first(void)
+{
     TokenArr *arr = _make_arr_with_lines(5, 4);
     REQUIRE_NOT_NULL(arr);
 
@@ -168,7 +180,8 @@ static void test_remove_first(void) {
     ASSERT_EQ_INT(token_arr_deinit(&arr), TOKENARR_OK);
 }
 
-static void test_remove_middle(void) {
+static void test_remove_middle(void)
+{
     TokenArr *arr = _make_arr_with_lines(5, 4);
     REQUIRE_NOT_NULL(arr);
 
@@ -182,7 +195,8 @@ static void test_remove_middle(void) {
     ASSERT_EQ_INT(token_arr_deinit(&arr), TOKENARR_OK);
 }
 
-static void test_remove_last(void) {
+static void test_remove_last(void)
+{
     TokenArr *arr = _make_arr_with_lines(5, 4);
     REQUIRE_NOT_NULL(arr);
 
@@ -195,7 +209,8 @@ static void test_remove_last(void) {
     ASSERT_EQ_INT(token_arr_deinit(&arr), TOKENARR_OK);
 }
 
-static void test_remove_until_empty(void) {
+static void test_remove_until_empty(void)
+{
     TokenArr *arr = _make_arr_with_lines(3, 3);
     REQUIRE_NOT_NULL(arr);
 
@@ -210,7 +225,8 @@ static void test_remove_until_empty(void) {
     ASSERT_EQ_INT(token_arr_deinit(&arr), TOKENARR_OK);
 }
 
-static void test_remove_invalid(void) {
+static void test_remove_invalid(void)
+{
     TokenArr *arr = _make_arr_with_lines(5, 4);
     REQUIRE_NOT_NULL(arr);
 
@@ -222,15 +238,18 @@ static void test_remove_invalid(void) {
     ASSERT_EQ_INT(token_arr_deinit(&arr), TOKENARR_OK);
 }
 
-static void test_len_null(void) {
+static void test_len_null(void)
+{
     ASSERT_EQ_SIZE(token_arr_len(NULL), 0);
 }
 
-static void test_println_null(void) {
+static void test_println_null(void)
+{
     ASSERT_EQ_INT(token_arr_println(NULL), TOKENARR_WRONG_PTR);
 }
 
-static void test_deinit(void) {
+static void test_deinit(void)
+{
     TokenArr *arr = token_arr_init(3);
     REQUIRE_NOT_NULL(arr);
 
@@ -242,7 +261,8 @@ static void test_deinit(void) {
     ASSERT_EQ_INT(token_arr_deinit(NULL), TOKENARR_WRONG_PTR);
 }
 
-int main(void) {
+int main(void)
+{
     RUN_TEST(test_init);
     RUN_TEST(test_init_zero_capacity_fails);
     RUN_TEST(test_append_and_len);

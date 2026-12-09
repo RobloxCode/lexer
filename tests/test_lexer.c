@@ -13,7 +13,8 @@
  * Writes source to a temporary file, lexes it and returns the Lexer
  * (NULL on failure). The temporary file is removed before returning.
  */
-static Lexer *_lex_string(const char *source) {
+static Lexer *_lex_string(const char *source)
+{
     char path[] = "/tmp/lexer_test_XXXXXX";
 
     int fd = mkstemp(path);
@@ -34,7 +35,8 @@ static Lexer *_lex_string(const char *source) {
     return l;
 }
 
-static Token _token_at(const Lexer *l, size_t idx) {
+static Token _token_at(const Lexer *l, size_t idx)
+{
     Token t;
     memset(&t, 0, sizeof t);
     t.type = TOK_INVALID;
@@ -52,7 +54,8 @@ static Token _token_at(const Lexer *l, size_t idx) {
  * 'line' is the line of the assertion in this file, used in failure messages.
  */
 static void _check_types(const char *source, const TokenType *want, size_t n,
-                         int line) {
+                         int line)
+{
     Lexer *l = _lex_string(source);
 
     tests_run++;
@@ -95,18 +98,19 @@ static void _check_types(const char *source, const TokenType *want, size_t n,
 /* The final TOK_EOF is added automatically. Needs at least one type. */
 #define ASSERT_TYPES(source, ...)                                              \
     do {                                                                       \
-        static const TokenType want_[] = {__VA_ARGS__, TOK_EOF};               \
+        static const TokenType want_[] = { __VA_ARGS__, TOK_EOF };             \
         _check_types(source, want_, sizeof want_ / sizeof want_[0], __LINE__); \
     } while (0)
 
 /* Input that must produce nothing but the final TOK_EOF. */
 #define ASSERT_ONLY_EOF(source)                                                \
     do {                                                                       \
-        static const TokenType want_[] = {TOK_EOF};                            \
+        static const TokenType want_[] = { TOK_EOF };                          \
         _check_types(source, want_, 1, __LINE__);                              \
     } while (0)
 
-static void test_api_edge_cases(void) {
+static void test_api_edge_cases(void)
+{
     ASSERT_NULL(lexer_lex(NULL));
     ASSERT_NULL(lexer_lex("/this/path/does/not/exist.c"));
     ASSERT_NULL(lexer_tokens(NULL));
@@ -117,7 +121,8 @@ static void test_api_edge_cases(void) {
     ASSERT_NULL(l);
 }
 
-static void test_deinit_nulls_the_pointer(void) {
+static void test_deinit_nulls_the_pointer(void)
+{
     Lexer *l = _lex_string("int x;");
     REQUIRE_NOT_NULL(l);
 
@@ -125,28 +130,33 @@ static void test_deinit_nulls_the_pointer(void) {
     ASSERT_NULL(l);
 }
 
-static void test_empty_input(void) {
+static void test_empty_input(void)
+{
     ASSERT_ONLY_EOF("");
     ASSERT_ONLY_EOF("   \n\t\r\n  ");
 }
 
-static void test_declaration(void) {
+static void test_declaration(void)
+{
     ASSERT_TYPES("int x = 42;", TOK_KW_INT, TOK_IDENTIFIER, TOK_ASSIGN,
                  TOK_INTEGER, TOK_SEMICOLON);
 }
 
-static void test_keywords_and_identifiers(void) {
+static void test_keywords_and_identifiers(void)
+{
     ASSERT_TYPES("return returned _Bool _x1 int2", TOK_KW_RETURN,
                  TOK_IDENTIFIER, TOK_KW_BOOL, TOK_IDENTIFIER, TOK_IDENTIFIER);
 }
 
-static void test_delimiters(void) {
+static void test_delimiters(void)
+{
     ASSERT_TYPES("( ) { } [ ] , . : ;", TOK_LPAREN, TOK_RPAREN, TOK_LBRACE,
                  TOK_RBRACE, TOK_LBRACKET, TOK_RBRACKET, TOK_COMMA, TOK_DOT,
                  TOK_COLON, TOK_SEMICOLON);
 }
 
-static void test_operators_use_longest_match(void) {
+static void test_operators_use_longest_match(void)
+{
     ASSERT_TYPES("a <<= b", TOK_IDENTIFIER, TOK_LSHIFT_ASSIGN, TOK_IDENTIFIER);
     ASSERT_TYPES("a >>= b", TOK_IDENTIFIER, TOK_RSHIFT_ASSIGN, TOK_IDENTIFIER);
     ASSERT_TYPES("a << b", TOK_IDENTIFIER, TOK_LSHIFT, TOK_IDENTIFIER);
@@ -162,7 +172,8 @@ static void test_operators_use_longest_match(void) {
     ASSERT_TYPES("#", TOK_HASH);
 }
 
-static void test_comments_are_skipped(void) {
+static void test_comments_are_skipped(void)
+{
     ASSERT_TYPES("a // line comment\nb", TOK_IDENTIFIER, TOK_IDENTIFIER);
     ASSERT_TYPES("a /* block */ b", TOK_IDENTIFIER, TOK_IDENTIFIER);
     ASSERT_TYPES("a /* multi\nline\ncomment */ b", TOK_IDENTIFIER,
@@ -171,7 +182,8 @@ static void test_comments_are_skipped(void) {
     ASSERT_TYPES("a / b", TOK_IDENTIFIER, TOK_SLASH, TOK_IDENTIFIER);
 }
 
-static void test_numbers(void) {
+static void test_numbers(void)
+{
     ASSERT_TYPES("42", TOK_INTEGER);
     ASSERT_TYPES("3.14", TOK_FLOAT);
     ASSERT_TYPES("1.2.3", TOK_INVALID_NUMBER);
@@ -221,7 +233,8 @@ static void test_numbers(void) {
     ASSERT_TYPES("10LLQ", TOK_INVALID_SUFFIX);
 }
 
-static void test_string_and_char_literals(void) {
+static void test_string_and_char_literals(void)
+{
     ASSERT_TYPES("\"hello\" 'a'", TOK_STRING, TOK_CHAR);
 
     Lexer *l = _lex_string("\"hello\"");
@@ -230,16 +243,19 @@ static void test_string_and_char_literals(void) {
     lexer_deinit(&l);
 }
 
-static void test_unterminated_literals(void) {
+static void test_unterminated_literals(void)
+{
     ASSERT_TYPES("\"never closed", TOK_INVALID_STR);
     ASSERT_TYPES("'x", TOK_INVALID_CHAR);
 }
 
-static void test_unknown_character(void) {
+static void test_unknown_character(void)
+{
     ASSERT_TYPES("a @ b", TOK_IDENTIFIER, TOK_INVALID, TOK_IDENTIFIER);
 }
 
-static void test_lexemes(void) {
+static void test_lexemes(void)
+{
     Lexer *l = _lex_string("int count = 10;");
     REQUIRE_NOT_NULL(l);
 
@@ -252,7 +268,8 @@ static void test_lexemes(void) {
     lexer_deinit(&l);
 }
 
-static void test_positions(void) {
+static void test_positions(void)
+{
     Lexer *l = _lex_string("ab\n  cd");
     REQUIRE_NOT_NULL(l);
 
@@ -267,7 +284,8 @@ static void test_positions(void) {
     lexer_deinit(&l);
 }
 
-static void test_overlong_token_is_invalid(void) {
+static void test_overlong_token_is_invalid(void)
+{
     char source[TOKEN_LEXEME_MAX_CAP + 50];
 
     memset(source, 'a', sizeof source - 1);
@@ -276,7 +294,8 @@ static void test_overlong_token_is_invalid(void) {
     ASSERT_TYPES(source, TOK_INVALID);
 }
 
-static void test_eof_is_always_last(void) {
+static void test_eof_is_always_last(void)
+{
     Lexer *l = _lex_string("a b c");
     REQUIRE_NOT_NULL(l);
 
@@ -287,7 +306,8 @@ static void test_eof_is_always_last(void) {
     lexer_deinit(&l);
 }
 
-int main(void) {
+int main(void)
+{
     RUN_TEST(test_api_edge_cases);
     RUN_TEST(test_deinit_nulls_the_pointer);
     RUN_TEST(test_empty_input);

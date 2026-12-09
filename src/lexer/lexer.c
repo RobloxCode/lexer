@@ -9,7 +9,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-void lexer_advance(Lexer *l) {
+void lexer_advance(Lexer *l)
+{
     l->cur = l->peek;
     l->peek = l->peek2;
     l->peek2 = fgetc(l->file);
@@ -22,7 +23,8 @@ void lexer_advance(Lexer *l) {
     }
 }
 
-static Lexer *_lexer_init(const char *path) {
+static Lexer *_lexer_init(const char *path)
+{
     Lexer *l = xmalloc(sizeof *l);
 
     l->file = fopen(path, "r");
@@ -54,7 +56,8 @@ static Lexer *_lexer_init(const char *path) {
     return l;
 }
 
-void lexer_deinit(Lexer **l) {
+void lexer_deinit(Lexer **l)
+{
     if (!l || !*l) {
         return;
     }
@@ -76,7 +79,8 @@ void lexer_deinit(Lexer **l) {
     *l = NULL;
 }
 
-Lexer *lexer_lex(const char *path) {
+Lexer *lexer_lex(const char *path)
+{
     Lexer *l = NULL;
 
     if (!path) {
@@ -107,6 +111,7 @@ Lexer *lexer_lex(const char *path) {
     return l;
 }
 
-const TokenArr *lexer_tokens(const Lexer *l) {
+const TokenArr *lexer_tokens(const Lexer *l)
+{
     return l ? l->tokens : NULL;
 }

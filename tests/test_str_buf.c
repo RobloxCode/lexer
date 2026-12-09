@@ -5,7 +5,8 @@
 
 #define LAST_USABLE (STR_BUF_MAX_CAP - 1)
 
-static void test_init_zeroes_everything(void) {
+static void test_init_zeroes_everything(void)
+{
     StrBuf sb;
     memset(&sb, 'x', sizeof sb);
 
@@ -21,12 +22,14 @@ static void test_init_zeroes_everything(void) {
     ASSERT_TRUE(1);
 }
 
-static void test_init_null_is_safe(void) {
+static void test_init_null_is_safe(void)
+{
     strbuf_init(NULL);
     ASSERT_TRUE(1);
 }
 
-static void test_push_appends_in_order(void) {
+static void test_push_appends_in_order(void)
+{
     StrBuf sb;
     strbuf_init(&sb);
 
@@ -37,7 +40,8 @@ static void test_push_appends_in_order(void) {
     ASSERT_EQ_SIZE(sb.count, 2);
 }
 
-static void test_push_stops_before_the_terminator(void) {
+static void test_push_stops_before_the_terminator(void)
+{
     StrBuf sb;
     strbuf_init(&sb);
 
@@ -57,7 +61,8 @@ static void test_push_stops_before_the_terminator(void) {
     ASSERT_EQ_SIZE(strlen(sb.items), LAST_USABLE);
 }
 
-static void test_set_writes_and_checks_bounds(void) {
+static void test_set_writes_and_checks_bounds(void)
+{
     StrBuf sb;
     strbuf_init(&sb);
 
@@ -73,7 +78,8 @@ static void test_set_writes_and_checks_bounds(void) {
     ASSERT_EQ_INT(sb.items[LAST_USABLE], '\0');
 }
 
-static void test_clear_resets_and_allows_reuse(void) {
+static void test_clear_resets_and_allows_reuse(void)
+{
     StrBuf sb;
     strbuf_init(&sb);
     ASSERT_EQ_INT(strbuf_push(&sb, 'a'), 0);
@@ -88,14 +94,16 @@ static void test_clear_resets_and_allows_reuse(void) {
     ASSERT_STR_EQ(sb.items, "c");
 }
 
-static void test_push_str(void) {
+static void test_push_str(void)
+{
     StrBuf sb;
     strbuf_init(&sb);
 
     ASSERT_EQ_INT(strbuf_push_str(&sb, "this text is added"), 0);
 }
 
-int main(void) {
+int main(void)
+{
     RUN_TEST(test_init_zeroes_everything);
     RUN_TEST(test_init_null_is_safe);
     RUN_TEST(test_push_appends_in_order);

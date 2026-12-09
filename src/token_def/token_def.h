@@ -25,12 +25,12 @@
  */
 typedef enum {
     CAT_DELIMITER, /**< Punctuation such as parentheses, braces and commas. */
-    CAT_OPERATOR,  /**< Operators, including the arrow, hash and the
+    CAT_OPERATOR, /**< Operators, including the arrow, hash and the
                         conditional mark. */
-    CAT_KEYWORD,   /**< Reserved words of the language. */
-    CAT_LITERAL,   /**< Identifiers and literal values. They have no fixed
+    CAT_KEYWORD, /**< Reserved words of the language. */
+    CAT_LITERAL, /**< Identifiers and literal values. They have no fixed
                         lexeme. */
-    CAT_SPECIAL,   /**< End of input and error tokens. They have no fixed
+    CAT_SPECIAL, /**< End of input and error tokens. They have no fixed
                         lexeme. */
 } TokenCategory;
 
