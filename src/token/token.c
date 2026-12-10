@@ -91,7 +91,8 @@ void token_init_type(Token *t, TokenType type, const StrBuf *word,
     t->type = type;
 
     if (len >= TOKEN_LEXEME_MAX_CAP) {
-        fprintf(stderr, "%d:%d: lexeme too long, truncated\n", line, col);
+        fprintf(stderr, "%d:%d: error: lexeme too long, truncated\n", line,
+                col);
         len = TOKEN_LEXEME_MAX_CAP - 1;
         t->type = TOK_INVALID;
     }

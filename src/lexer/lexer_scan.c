@@ -43,6 +43,11 @@ static void _emit_token(Lexer *l, const Token *token)
 {
     TokenArrStatus status = TOKENARR_OK;
 
+    if (token->type == TOK_INVALID) {
+        fprintf(stderr, "%d:%d: error: invalid token '%s'\n", token->line,
+                token->col, token->lexeme);
+    }
+
     if ((status = token_arr_append(l->tokens, token)) != TOKENARR_OK) {
         fprintf(stderr, "Failed to append token, status: %d\n", status);
     }
