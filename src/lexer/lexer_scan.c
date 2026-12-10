@@ -39,6 +39,13 @@ static void _push(Lexer *l, int c)
     }
 }
 
+static bool _is_invalid(TokenType t)
+{
+    return t == TOK_INVALID || t == TOK_INVALID_NUMBER ||
+           t == TOK_INVALID_STR || t == TOK_INVALID_CHAR ||
+           t == TOK_INVALID_SUFFIX || t == TOK_UNTERMINATED_COMMENT;
+}
+
 static void _emit_token(Lexer *l, const Token *token)
 {
     TokenArrStatus status = TOKENARR_OK;
@@ -56,6 +63,13 @@ static void _emit_token(Lexer *l, const Token *token)
 static void _emit_word(Lexer *l, TokenType type)
 {
     Token t;
+
+    if (_is_invalid(type)) {
+        fprintf(stderr, "%d:%d: errror: invalid token '%s'\n",
+                l->tok_start_line, l->tok_start_col, l->cur_word.items);
+        type = TOK_INVALID;
+        l->err_count++;
+    }
 
     if (l->overflow) {
         fprintf(stderr, "%d:%d: token too long, truncated\n", l->tok_start_line,

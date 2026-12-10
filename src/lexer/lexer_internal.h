@@ -68,7 +68,11 @@ struct Lexer {
          were dropped. */
     bool overflow;
 
-    TokenArr *tokens; /**< Tokens produced so far. Owned by the Lexer. */
+    /**< Tokens produced so far. Owned by the Lexer. */
+    TokenArr *tokens;
+
+    /**< Amount of errors found in the lexing process. */
+    int err_count;
 };
 
 /**
